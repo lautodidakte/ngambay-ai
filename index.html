@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ngambay AI · Open, speaker-owned language infrastructure</title>
+<meta name="description" content="Ngambay AI: open language infrastructure for Ngambay (sba), owned and governed by its speakers. Beta prototype.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#111; --paper:#fafafa; --mid:#6b6b6b; --line:#d6d6d6; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:'Outfit',system-ui,sans-serif; font-weight:300; line-height:1.6; }
+  main { max-width:760px; margin:0 auto; padding:48px 22px 80px; }
+  .tag { display:inline-block; border:1px solid var(--ink); padding:3px 10px; font-size:.8rem; letter-spacing:.06em; text-transform:uppercase; font-weight:500; }
+  h1 { font-family:'Cormorant Garamond',Georgia,serif; font-weight:600; font-size:clamp(2.6rem,8vw,4.4rem); line-height:1; margin:22px 0 12px; }
+  h2 { font-family:'Cormorant Garamond',Georgia,serif; font-weight:600; font-size:1.8rem; margin:0 0 10px; }
+  .lead { font-size:1.2rem; max-width:620px; }
+  .status { border-left:3px solid var(--ink); padding:6px 0 6px 14px; margin:26px 0; font-weight:400; }
+  .cols { display:grid; grid-template-columns:1fr; gap:28px; border-top:1px solid var(--line); padding-top:28px; margin-top:36px; }
+  @media (min-width:700px){ .cols { grid-template-columns:1fr 1fr; } }
+  .cta { display:inline-block; background:var(--ink); color:#fff; text-decoration:none; padding:14px 22px; font-weight:500; margin:6px 10px 6px 0; }
+  .ghost { background:transparent; color:var(--ink); border:1px solid var(--ink); }
+  ul { padding-left:18px; } li { margin:4px 0; }
+  em { font-family:'Cormorant Garamond',Georgia,serif; font-size:1.15em; }
+  footer { margin-top:56px; border-top:1px solid var(--line); padding-top:18px; font-size:.85rem; color:var(--mid); }
+  a { color:var(--ink); }
+</style>
+</head>
+<body>
+<main>
+  <span class="tag">Beta prototype</span>
+  <h1>Ngambay AI</h1>
+  <p class="lead">Open language infrastructure for <strong>Ngambay</strong> (ISO 639-3: sba), a language of southern Chad, <em>owned and governed by its speakers</em>.</p>
+
+  <p class="status">Beta. No voice data has been collected to date. All documents are drafts under review by native speakers.</p>
+
+  <a class="cta" href="collect/">Open the collection form</a>
+  <a class="cta ghost" href="https://github.com/lautodidakte/ngambay-ai">Source and documents</a>
+
+  <div class="cols">
+    <section>
+      <h2>Why</h2>
+      <p>Ngambay has almost no usable digital resources: little written text online, no validated speech corpus, and only experimental models built without the community. We are building the base layer: a consented, community-checked collection of text and speech, and simple tools to contribute to it.</p>
+      <p>Ngambay is the pilot. The same infrastructure is meant to serve other Chadian languages.</p>
+    </section>
+    <section>
+      <h2>Principles</h2>
+      <ul>
+        <li>Separate consent for collection, training and distribution</li>
+        <li>Adult contributors only, no voice cloning</li>
+        <li>Native speakers validate, software does not</li>
+        <li>No external corpus copied before its licence is checked</li>
+        <li>Code Apache-2.0, documents and validated data CC BY-SA 4.0</li>
+        <li>Non-commercial</li>
+      </ul>
+    </section>
+  </div>
+
+  <div class="cols">
+    <section lang="fr">
+      <h2>En bref</h2>
+      <p>Ngambay AI est une infrastructure linguistique ouverte, détenue et gouvernée par les locuteurs, avec le ngambay comme langue pilote. <strong>Bêta : aucune donnée vocale collectée à ce jour.</strong></p>
+      <a class="cta ghost" href="collect/">Formulaire d'enregistrement</a>
+    </section>
+    <section>
+      <h2>Take part</h2>
+      <p>Ngambay speakers can become contributors or language referents. See <a href="https://github.com/lautodidakte/ngambay-ai/blob/main/CONTRIBUTING.md">how to contribute</a> and the <a href="https://github.com/lautodidakte/ngambay-ai/issues">open decisions</a>.</p>
+    </section>
+  </div>
+
+  <footer>Ngambay AI · maintained by Thierry Nemonguel (<a href="https://github.com/lautodidakte">@lautodidakte</a>), N'Djamena, Chad · Code Apache-2.0 · Documents CC BY-SA 4.0</footer>
+</main>
+</body>
+</html>

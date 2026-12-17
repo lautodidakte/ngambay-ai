@@ -1,0 +1,2 @@
+# One Ngambay sentence per line, written and checked by a native speaker.
+# Lines starting with # are ignored. Left empty on purpose: no machine-generated Ngambay text.

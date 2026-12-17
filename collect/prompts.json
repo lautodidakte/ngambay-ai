@@ -1,0 +1,506 @@
+{
+ "set": "test-v0",
+ "status": "draft - French source prompts, Ngambay to be provided by native speakers",
+ "prompts": [
+  {
+   "id": "T001",
+   "domain": "Salutations et politesse",
+   "fr": "Bonjour, comment vas-tu ?"
+  },
+  {
+   "id": "T002",
+   "domain": "Salutations et politesse",
+   "fr": "Je vais bien, merci."
+  },
+  {
+   "id": "T003",
+   "domain": "Salutations et politesse",
+   "fr": "Bonsoir à toute la famille."
+  },
+  {
+   "id": "T004",
+   "domain": "Salutations et politesse",
+   "fr": "Comment s'est passée ta journée ?"
+  },
+  {
+   "id": "T005",
+   "domain": "Salutations et politesse",
+   "fr": "Merci beaucoup pour ton aide."
+  },
+  {
+   "id": "T006",
+   "domain": "Salutations et politesse",
+   "fr": "Excuse-moi, je suis en retard."
+  },
+  {
+   "id": "T007",
+   "domain": "Salutations et politesse",
+   "fr": "Bienvenue chez nous."
+  },
+  {
+   "id": "T008",
+   "domain": "Salutations et politesse",
+   "fr": "Au revoir, à demain."
+  },
+  {
+   "id": "T009",
+   "domain": "Salutations et politesse",
+   "fr": "Dors bien."
+  },
+  {
+   "id": "T010",
+   "domain": "Salutations et politesse",
+   "fr": "Que Dieu te garde en bonne santé."
+  },
+  {
+   "id": "T011",
+   "domain": "Famille et maison",
+   "fr": "Ma mère prépare la boule ce soir."
+  },
+  {
+   "id": "T012",
+   "domain": "Famille et maison",
+   "fr": "Mon père est parti au champ ce matin."
+  },
+  {
+   "id": "T013",
+   "domain": "Famille et maison",
+   "fr": "Les enfants jouent devant la maison."
+  },
+  {
+   "id": "T014",
+   "domain": "Famille et maison",
+   "fr": "Ma grande sœur vit à Moundou."
+  },
+  {
+   "id": "T015",
+   "domain": "Famille et maison",
+   "fr": "Mon frère cadet va à l'école."
+  },
+  {
+   "id": "T016",
+   "domain": "Famille et maison",
+   "fr": "Notre maison a trois chambres."
+  },
+  {
+   "id": "T017",
+   "domain": "Famille et maison",
+   "fr": "Va chercher de l'eau au puits."
+  },
+  {
+   "id": "T018",
+   "domain": "Famille et maison",
+   "fr": "Le repas est prêt."
+  },
+  {
+   "id": "T019",
+   "domain": "Famille et maison",
+   "fr": "Mon grand-père raconte des histoires le soir."
+  },
+  {
+   "id": "T020",
+   "domain": "Famille et maison",
+   "fr": "Nous allons rendre visite à nos cousins."
+  },
+  {
+   "id": "T021",
+   "domain": "Marché et argent",
+   "fr": "Combien coûte ce sac de mil ?"
+  },
+  {
+   "id": "T022",
+   "domain": "Marché et argent",
+   "fr": "C'est trop cher pour moi."
+  },
+  {
+   "id": "T023",
+   "domain": "Marché et argent",
+   "fr": "Je voudrais acheter du poisson séché."
+  },
+  {
+   "id": "T024",
+   "domain": "Marché et argent",
+   "fr": "Le marché ouvre tôt le matin."
+  },
+  {
+   "id": "T025",
+   "domain": "Marché et argent",
+   "fr": "Donne-moi deux kilos d'arachides."
+  },
+  {
+   "id": "T026",
+   "domain": "Marché et argent",
+   "fr": "Je n'ai pas de monnaie."
+  },
+  {
+   "id": "T027",
+   "domain": "Marché et argent",
+   "fr": "Les prix ont augmenté cette année."
+  },
+  {
+   "id": "T028",
+   "domain": "Marché et argent",
+   "fr": "Elle vend des légumes au marché."
+  },
+  {
+   "id": "T029",
+   "domain": "Marché et argent",
+   "fr": "Je reviendrai demain pour payer."
+  },
+  {
+   "id": "T030",
+   "domain": "Marché et argent",
+   "fr": "Garde la monnaie."
+  },
+  {
+   "id": "T031",
+   "domain": "Agriculture et nature",
+   "fr": "La saison des pluies a commencé."
+  },
+  {
+   "id": "T032",
+   "domain": "Agriculture et nature",
+   "fr": "Nous semons le sorgho en juin."
+  },
+  {
+   "id": "T033",
+   "domain": "Agriculture et nature",
+   "fr": "Le coton pousse bien cette année."
+  },
+  {
+   "id": "T034",
+   "domain": "Agriculture et nature",
+   "fr": "Il n'a pas plu depuis deux semaines."
+  },
+  {
+   "id": "T035",
+   "domain": "Agriculture et nature",
+   "fr": "Les bœufs labourent le champ."
+  },
+  {
+   "id": "T036",
+   "domain": "Agriculture et nature",
+   "fr": "La récolte sera bonne."
+  },
+  {
+   "id": "T037",
+   "domain": "Agriculture et nature",
+   "fr": "Le fleuve a débordé."
+  },
+  {
+   "id": "T038",
+   "domain": "Agriculture et nature",
+   "fr": "Les oiseaux mangent les graines."
+  },
+  {
+   "id": "T039",
+   "domain": "Agriculture et nature",
+   "fr": "Il faut désherber le champ."
+  },
+  {
+   "id": "T040",
+   "domain": "Agriculture et nature",
+   "fr": "Le manguier donne beaucoup de fruits."
+  },
+  {
+   "id": "T041",
+   "domain": "Temps et nombres",
+   "fr": "Il fait très chaud aujourd'hui."
+  },
+  {
+   "id": "T042",
+   "domain": "Temps et nombres",
+   "fr": "Quelle heure est-il ?"
+  },
+  {
+   "id": "T043",
+   "domain": "Temps et nombres",
+   "fr": "Nous sommes lundi."
+  },
+  {
+   "id": "T044",
+   "domain": "Temps et nombres",
+   "fr": "Je viendrai dans trois jours."
+  },
+  {
+   "id": "T045",
+   "domain": "Temps et nombres",
+   "fr": "Il y a cinq personnes dans la voiture."
+  },
+  {
+   "id": "T046",
+   "domain": "Temps et nombres",
+   "fr": "Le mois prochain, nous voyageons."
+  },
+  {
+   "id": "T047",
+   "domain": "Temps et nombres",
+   "fr": "Hier, il a fait froid la nuit."
+  },
+  {
+   "id": "T048",
+   "domain": "Temps et nombres",
+   "fr": "J'ai dix chèvres."
+  },
+  {
+   "id": "T049",
+   "domain": "Temps et nombres",
+   "fr": "Attends-moi une minute."
+  },
+  {
+   "id": "T050",
+   "domain": "Temps et nombres",
+   "fr": "La réunion commence à huit heures."
+  },
+  {
+   "id": "T051",
+   "domain": "Santé et corps",
+   "fr": "J'ai mal à la tête."
+  },
+  {
+   "id": "T052",
+   "domain": "Santé et corps",
+   "fr": "L'enfant a de la fièvre."
+  },
+  {
+   "id": "T053",
+   "domain": "Santé et corps",
+   "fr": "Il faut aller au centre de santé."
+  },
+  {
+   "id": "T054",
+   "domain": "Santé et corps",
+   "fr": "Bois beaucoup d'eau."
+  },
+  {
+   "id": "T055",
+   "domain": "Santé et corps",
+   "fr": "Lave-toi les mains avant de manger."
+  },
+  {
+   "id": "T056",
+   "domain": "Santé et corps",
+   "fr": "Je me sens mieux aujourd'hui."
+  },
+  {
+   "id": "T057",
+   "domain": "Santé et corps",
+   "fr": "Le médecin arrive bientôt."
+  },
+  {
+   "id": "T058",
+   "domain": "Santé et corps",
+   "fr": "Elle s'est blessée au pied."
+  },
+  {
+   "id": "T059",
+   "domain": "Santé et corps",
+   "fr": "Repose-toi un peu."
+  },
+  {
+   "id": "T060",
+   "domain": "Santé et corps",
+   "fr": "Il tousse depuis hier."
+  },
+  {
+   "id": "T061",
+   "domain": "École et travail",
+   "fr": "Les élèves lisent leur livre."
+  },
+  {
+   "id": "T062",
+   "domain": "École et travail",
+   "fr": "Le maître écrit au tableau."
+  },
+  {
+   "id": "T063",
+   "domain": "École et travail",
+   "fr": "J'ai fini mon travail."
+  },
+  {
+   "id": "T064",
+   "domain": "École et travail",
+   "fr": "Elle apprend à écrire son nom."
+  },
+  {
+   "id": "T065",
+   "domain": "École et travail",
+   "fr": "Demain, il n'y a pas école."
+  },
+  {
+   "id": "T066",
+   "domain": "École et travail",
+   "fr": "Je cherche du travail en ville."
+  },
+  {
+   "id": "T067",
+   "domain": "École et travail",
+   "fr": "Il travaille comme menuisier."
+  },
+  {
+   "id": "T068",
+   "domain": "École et travail",
+   "fr": "Nous avons une réunion au village."
+  },
+  {
+   "id": "T069",
+   "domain": "École et travail",
+   "fr": "Explique-moi encore une fois."
+  },
+  {
+   "id": "T070",
+   "domain": "École et travail",
+   "fr": "Je n'ai pas compris la question."
+  },
+  {
+   "id": "T071",
+   "domain": "Déplacements",
+   "fr": "Où vas-tu ?"
+  },
+  {
+   "id": "T072",
+   "domain": "Déplacements",
+   "fr": "Je vais à N'Djaména."
+  },
+  {
+   "id": "T073",
+   "domain": "Déplacements",
+   "fr": "La route est mauvaise après la pluie."
+  },
+  {
+   "id": "T074",
+   "domain": "Déplacements",
+   "fr": "Le bus part à quelle heure ?"
+  },
+  {
+   "id": "T075",
+   "domain": "Déplacements",
+   "fr": "Je marche jusqu'au village voisin."
+  },
+  {
+   "id": "T076",
+   "domain": "Déplacements",
+   "fr": "Il est arrivé à moto."
+  },
+  {
+   "id": "T077",
+   "domain": "Déplacements",
+   "fr": "Montre-moi le chemin."
+  },
+  {
+   "id": "T078",
+   "domain": "Déplacements",
+   "fr": "C'est loin d'ici ?"
+  },
+  {
+   "id": "T079",
+   "domain": "Déplacements",
+   "fr": "Nous sommes rentrés tard."
+  },
+  {
+   "id": "T080",
+   "domain": "Déplacements",
+   "fr": "Attends-moi au carrefour."
+  },
+  {
+   "id": "T081",
+   "domain": "Vie sociale",
+   "fr": "Il y a un mariage samedi."
+  },
+  {
+   "id": "T082",
+   "domain": "Vie sociale",
+   "fr": "Tout le village est venu à la fête."
+  },
+  {
+   "id": "T083",
+   "domain": "Vie sociale",
+   "fr": "Nous chantons et nous dansons."
+  },
+  {
+   "id": "T084",
+   "domain": "Vie sociale",
+   "fr": "Les jeunes jouent au football."
+  },
+  {
+   "id": "T085",
+   "domain": "Vie sociale",
+   "fr": "Viens manger avec nous."
+  },
+  {
+   "id": "T086",
+   "domain": "Vie sociale",
+   "fr": "Je te présente mon ami."
+  },
+  {
+   "id": "T087",
+   "domain": "Vie sociale",
+   "fr": "Elle a eu un bébé."
+  },
+  {
+   "id": "T088",
+   "domain": "Vie sociale",
+   "fr": "Nous prions ensemble le dimanche."
+  },
+  {
+   "id": "T089",
+   "domain": "Vie sociale",
+   "fr": "Le chef du village a parlé."
+  },
+  {
+   "id": "T090",
+   "domain": "Vie sociale",
+   "fr": "On se retrouve ce soir."
+  },
+  {
+   "id": "T091",
+   "domain": "Questions et expressions",
+   "fr": "Comment t'appelles-tu ?"
+  },
+  {
+   "id": "T092",
+   "domain": "Questions et expressions",
+   "fr": "D'où viens-tu ?"
+  },
+  {
+   "id": "T093",
+   "domain": "Questions et expressions",
+   "fr": "Que fais-tu ?"
+  },
+  {
+   "id": "T094",
+   "domain": "Questions et expressions",
+   "fr": "Pourquoi pleures-tu ?"
+  },
+  {
+   "id": "T095",
+   "domain": "Questions et expressions",
+   "fr": "Qui a fait cela ?"
+  },
+  {
+   "id": "T096",
+   "domain": "Questions et expressions",
+   "fr": "Parle plus lentement, s'il te plaît."
+  },
+  {
+   "id": "T097",
+   "domain": "Questions et expressions",
+   "fr": "Je ne sais pas."
+  },
+  {
+   "id": "T098",
+   "domain": "Questions et expressions",
+   "fr": "C'est vrai."
+  },
+  {
+   "id": "T099",
+   "domain": "Questions et expressions",
+   "fr": "Ce n'est pas grave."
+  },
+  {
+   "id": "T100",
+   "domain": "Questions et expressions",
+   "fr": "Je suis content de te voir."
+  }
+ ]
+}

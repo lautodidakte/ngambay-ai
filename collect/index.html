@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ngambay AI · Collection form (beta)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#111; --paper:#fafafa; --mid:#6b6b6b; --line:#d6d6d6; --soft:#efefef; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:'Outfit',system-ui,sans-serif; font-weight:300; line-height:1.5; }
+  main { max-width:640px; margin:0 auto; padding:24px 18px 80px; }
+  h1, h2 { font-family:'Cormorant Garamond',Georgia,serif; font-weight:600; line-height:1.15; margin:0 0 8px; }
+  h1 { font-size:2.1rem; } h2 { font-size:1.5rem; margin-top:8px; }
+  .fr { color:var(--mid); font-size:.92em; display:block; }
+  a { color:var(--ink); }
+  .banner { border:1px solid var(--ink); padding:10px 12px; font-size:.9rem; margin:14px 0 22px; }
+  section { border-top:1px solid var(--line); padding:20px 0; }
+  label { display:block; margin:12px 0 4px; font-weight:500; }
+  input[type=text] { width:100%; padding:11px 12px; font:inherit; border:1px solid var(--ink); background:#fff; border-radius:0; }
+  .check { display:flex; gap:12px; align-items:flex-start; margin:14px 0; font-weight:400; }
+  .check input { width:22px; height:22px; margin-top:2px; flex:none; accent-color:#111; }
+  button { font:inherit; font-weight:500; padding:12px 16px; border:1px solid var(--ink); background:#fff; color:var(--ink); cursor:pointer; border-radius:0; }
+  button.primary { background:var(--ink); color:#fff; }
+  button:disabled { opacity:.35; cursor:not-allowed; }
+  .row { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  .prompt { font-family:'Cormorant Garamond',Georgia,serif; font-size:1.7rem; line-height:1.25; margin:10px 0 6px; }
+  .meta { color:var(--mid); font-size:.85rem; }
+  .rec { display:inline-block; width:10px; height:10px; border-radius:50%; background:var(--ink); margin-right:6px; animation:blink 1s infinite; }
+  @keyframes blink { 50% { opacity:.15; } }
+  audio { width:100%; margin-top:12px; }
+  .hidden { display:none !important; }
+  .count { font-size:.95rem; margin-top:10px; }
+  .note { font-size:.85rem; color:var(--mid); }
+  footer { margin-top:30px; font-size:.8rem; color:var(--mid); }
+</style>
+</head>
+<body>
+<main>
+  <p class="meta"><a href="../">← Ngambay AI</a></p>
+  <h1>Record Ngambay<span class="fr">Enregistrer le ngambay</span></h1>
+  <div class="banner" id="modeBanner">
+    <strong>Beta · local mode.</strong> Your recordings stay on this phone until you download them. Nothing is sent anywhere.
+    <span class="fr">Bêta · mode local. Vos enregistrements restent sur ce téléphone jusqu'à ce que vous les téléchargiez. Rien n'est envoyé.</span>
+  </div>
+
+  <!-- Step 1: consent -->
+  <section id="stepConsent">
+    <h2>1. Consent<span class="fr">1. Consentement</span></h2>
+    <p class="note">Please read the <a href="https://github.com/lautodidakte/ngambay-ai/blob/main/docs/consent-protocol-v0.md" target="_blank" rel="noopener">consent protocol (v0)</a>. Each box is separate. Do not say anything private while recording.
+      <span class="fr">Lisez le protocole de consentement. Chaque case est indépendante. Ne dites rien de privé pendant l'enregistrement.</span></p>
+
+    <label class="check"><input type="checkbox" id="cAdult"><span>I am 18 years old or older.<span class="fr">J'ai 18 ans ou plus.</span></span></label>
+    <label class="check"><input type="checkbox" id="cCollect"><span><strong>Collection</strong> (required): the project may keep my recordings and text privately, to be checked by Ngambay referents.<span class="fr"><strong>Collecte</strong> (obligatoire) : le projet peut conserver mes enregistrements et mes textes, en privé, pour vérification par des référents.</span></span></label>
+    <label class="check"><input type="checkbox" id="cTrain"><span><strong>Training</strong> (optional): validated recordings may be used to train or test the project's language models.<span class="fr"><strong>Entraînement</strong> (facultatif) : les enregistrements validés peuvent servir à entraîner ou tester les modèles du projet.</span></span></label>
+    <label class="check"><input type="checkbox" id="cDist"><span><strong>Distribution</strong> (optional): validated recordings may be published openly under CC BY-SA 4.0, credited to my pseudonym.<span class="fr"><strong>Diffusion</strong> (facultatif) : les enregistrements validés peuvent être publiés sous licence CC BY-SA 4.0, avec mon pseudonyme.</span></span></label>
+    <p class="note">This project never clones voices. <span class="fr">Ce projet ne clone jamais de voix.</span></p>
+
+    <label for="pseudo">Pseudonym <span class="fr">Pseudonyme (pas votre vrai nom)</span></label>
+    <input type="text" id="pseudo" maxlength="40" autocomplete="off" placeholder="e.g. Koumra-07">
+    <label for="variety">Variety or home region <span class="fr">Variante ou région d'origine</span></label>
+    <input type="text" id="variety" maxlength="60" autocomplete="off" placeholder="e.g. Moundou, Bébédjia…">
+
+    <div class="row"><button class="primary" id="btnStart" disabled>Start recording session · Commencer</button></div>
+  </section>
+
+  <!-- Step 2: recording -->
+  <section id="stepRecord" class="hidden">
+    <h2>2. Say it in Ngambay<span class="fr">2. Dites-le en ngambay</span></h2>
+    <p class="meta" id="promptMeta"></p>
+    <p class="prompt" id="promptText"></p>
+
+    <div class="row">
+      <button class="primary" id="btnRec">● Record · Enregistrer</button>
+      <button id="btnStop" disabled>■ Stop</button>
+    </div>
+    <p class="meta hidden" id="recState"><span class="rec"></span>Recording… <span id="recTime">0</span> s</p>
+    <audio id="player" controls class="hidden"></audio>
+
+    <label for="typed">Ngambay text (optional) <span class="fr">Texte en ngambay (facultatif)</span></label>
+    <input type="text" id="typed" autocomplete="off">
+
+    <div class="row">
+      <button class="primary" id="btnKeep" disabled>Keep & next · Garder</button>
+      <button id="btnSkip">Skip · Passer</button>
+    </div>
+    <p class="count" id="countLine">0 takes kept · 0 prise gardée</p>
+    <div class="row"><button id="btnFinish">Finish · Terminer</button></div>
+  </section>
+
+  <!-- Step 3: export -->
+  <section id="stepExport" class="hidden">
+    <h2>3. Download<span class="fr">3. Télécharger</span></h2>
+    <p id="exportSummary"></p>
+    <div class="row">
+      <button class="primary" id="btnZip">Download all (.zip) · Tout télécharger</button>
+      <button id="btnManifest">manifest.json only</button>
+    </div>
+    <p class="note">The .zip holds every audio file and <code>manifest.json</code>. Send it to the project only by the channel agreed with the language referents.
+      <span class="fr">Le .zip contient tous les fichiers audio et le manifeste. Envoyez-le uniquement par le canal convenu avec les référents.</span></p>
+    <p class="note" id="uploadState"></p>
+    <div class="row"><button id="btnMore">Record more · Continuer</button></div>
+  </section>
+
+  <footer>Ngambay AI · beta · code Apache-2.0 · <a href="https://github.com/lautodidakte/ngambay-ai">source</a></footer>
+</main>
+
+<script>
+/* ---- Optional online mode -------------------------------------------------
+   Leave both values empty to stay in local mode.
+   Only ever put the PUBLIC anon / publishable key here, never a secret key.
+   The database must use the RLS policies in docs/data-schema.sql (insert only). */
+const SUPABASE_URL = "";
+const SUPABASE_ANON_KEY = "";
+const ONLINE = Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);
+const PROTOCOL = "v0";
+
+const $ = id => document.getElementById(id);
+const state = { prompts: [], idx: 0, takes: [], sessionId: null, startedAt: null,
+                rec: null, chunks: [], blob: null, mime: "", t0: 0, timer: null };
+
+if (ONLINE) {
+  $("modeBanner").innerHTML = "<strong>Beta · online mode.</strong> With Collection consent, recordings are uploaded to the project's private storage when you finish.<span class='fr'>Bêta · mode en ligne. Avec le consentement Collecte, les enregistrements sont envoyés vers le stockage privé du projet à la fin.</span>";
+}
+
+function uuid() {
+  if (crypto.randomUUID) return crypto.randomUUID();
+  return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, c => {
+    const r = crypto.getRandomValues(new Uint8Array(1))[0] & 15;
+    return (c === "x" ? r : (r & 3) | 8).toString(16);
+  });
+}
+
+function consentOk() {
+  return $("cAdult").checked && $("cCollect").checked && $("pseudo").value.trim().length >= 2;
+}
+["cAdult","cCollect","cTrain","cDist","pseudo"].forEach(id =>
+  $(id).addEventListener("input", () => { $("btnStart").disabled = !consentOk(); }));
+
+fetch("prompts.json").then(r => r.json()).then(d => {
+  // shuffle so sessions cover the list evenly
+  state.prompts = d.prompts.slice().sort(() => Math.random() - .5);
+}).catch(() => { $("promptText").textContent = "Could not load prompts."; });
+
+$("btnStart").onclick = () => {
+  if (!consentOk()) return;
+  if (!state.sessionId) { state.sessionId = uuid(); state.startedAt = new Date().toISOString(); }
+  ["cAdult","cCollect","cTrain","cDist","pseudo","variety"].forEach(id => $(id).disabled = true);
+  $("stepConsent").classList.add("hidden");
+  $("stepRecord").classList.remove("hidden");
+  showPrompt();
+};
+
+function showPrompt() {
+  if (state.idx >= state.prompts.length) { finish(); return; }
+  const p = state.prompts[state.idx];
+  $("promptMeta").textContent = p.id + " · " + p.domain;
+  $("promptText").textContent = p.fr;
+  $("typed").value = "";
+  state.blob = null;
+  $("player").classList.add("hidden");
+  $("btnKeep").disabled = true;
+}
+
+function pickMime() {
+  const c = ["audio/webm;codecs=opus","audio/webm","audio/mp4","audio/ogg;codecs=opus"];
+  for (const m of c) if (window.MediaRecorder && MediaRecorder.isTypeSupported(m)) return m;
+  return "";
+}
+
+$("btnRec").onclick = async () => {
+  if (!window.MediaRecorder || !navigator.mediaDevices) { alert("This browser cannot record audio. Please use Chrome on Android."); return; }
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+    state.mime = pickMime();
+    state.rec = new MediaRecorder(stream, state.mime ? { mimeType: state.mime } : undefined);
+    state.chunks = [];
+    state.rec.ondataavailable = e => { if (e.data.size) state.chunks.push(e.data); };
+    state.rec.onstop = () => {
+      stream.getTracks().forEach(t => t.stop());
+      state.blob = new Blob(state.chunks, { type: state.rec.mimeType || state.mime || "audio/webm" });
+      $("player").src = URL.createObjectURL(state.blob);
+      $("player").classList.remove("hidden");
+      $("btnKeep").disabled = false;
+    };
+    state.rec.start();
+    state.t0 = Date.now();
+    $("recState").classList.remove("hidden");
+    state.timer = setInterval(() => {
+      const s = Math.floor((Date.now() - state.t0) / 1000);
+      $("recTime").textContent = s;
+      if (s >= 60) $("btnStop").click();
+    }, 250);
+    $("btnRec").disabled = true; $("btnStop").disabled = false;
+  } catch (e) {
+    alert("Microphone permission is needed. / Autorisez le micro.\n" + e.message);
+  }
+};
+
+$("btnStop").onclick = () => {
+  if (state.rec && state.rec.state !== "inactive") state.rec.stop();
+  clearInterval(state.timer);
+  state.lastDuration = Date.now() - state.t0;
+  $("recState").classList.add("hidden");
+  $("btnRec").disabled = false; $("btnStop").disabled = true;
+};
+
+function ext(mime) { return mime.includes("mp4") ? "m4a" : mime.includes("ogg") ? "ogg" : "webm"; }
+
+$("btnKeep").onclick = () => {
+  if (!state.blob) return;
+  const p = state.prompts[state.idx];
+  const mime = state.blob.type || "audio/webm";
+  const n = state.takes.length + 1;
+  state.takes.push({
+    take_id: uuid(), prompt_id: p.id, text_source_fr: p.fr,
+    text_target_sba: $("typed").value.trim() || null,
+    file: `take-${String(n).padStart(3,"0")}-${p.id}.${ext(mime)}`,
+    mime_type: mime, duration_ms: state.lastDuration || null,
+    recorded_at: new Date().toISOString(), is_synthetic: false, blob: state.blob
+  });
+  updateCount();
+  state.idx++; showPrompt();
+};
+$("btnSkip").onclick = () => { state.idx++; showPrompt(); };
+$("btnFinish").onclick = finish;
+$("btnMore").onclick = () => { $("stepExport").classList.add("hidden"); $("stepRecord").classList.remove("hidden"); showPrompt(); };
+
+function updateCount() {
+  const k = state.takes.length;
+  $("countLine").textContent = `${k} take${k>1?"s":""} kept · ${k} prise${k>1?"s":""} gardée${k>1?"s":""}`;
+}
+
+function manifest() {
+  return {
+    project: "ngambay-ai", language: "sba", schema: "manifest-v0",
+    session_id: state.sessionId, started_at: state.startedAt, exported_at: new Date().toISOString(),
+    pseudonym: $("pseudo").value.trim(), variety_declared: $("variety").value.trim() || null,
+    adult_confirmed: $("cAdult").checked,
+    consent: { protocol: PROTOCOL, collection: $("cCollect").checked, training: $("cTrain").checked,
+               distribution: $("cDist").checked, voice_cloning: false },
+    mode: ONLINE ? "online" : "local",
+    client: navigator.userAgent.slice(0, 160),
+    takes: state.takes.map(({blob, ...t}) => t)
+  };
+}
+
+function finish() {
+  $("stepRecord").classList.add("hidden");
+  $("stepExport").classList.remove("hidden");
+  const k = state.takes.length;
+  $("exportSummary").textContent = k
+    ? `${k} recording${k>1?"s":""} ready. / ${k} enregistrement${k>1?"s":""} prêt${k>1?"s":""}.`
+    : "No recording kept yet. / Aucun enregistrement gardé.";
+  $("btnZip").disabled = $("btnManifest").disabled = !k;
+  if (ONLINE && k && $("cCollect").checked) upload();
+}
+
+function download(blob, name) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+
+$("btnManifest").onclick = () =>
+  download(new Blob([JSON.stringify(manifest(), null, 2)], { type: "application/json" }),
+           `manifest-${state.sessionId.slice(0,8)}.json`);
+
+$("btnZip").onclick = async () => {
+  const files = [{ name: "manifest.json", data: new TextEncoder().encode(JSON.stringify(manifest(), null, 2)) }];
+  for (const t of state.takes) files.push({ name: t.file, data: new Uint8Array(await t.blob.arrayBuffer()) });
+  download(makeZip(files), `ngambay-session-${state.sessionId.slice(0,8)}.zip`);
+};
+
+/* Minimal ZIP writer (stored, no compression) */
+const CRC = (() => { const t = new Uint32Array(256); for (let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;} return t; })();
+function crc32(b){ let c=0xFFFFFFFF; for (let i=0;i<b.length;i++) c=CRC[(c^b[i])&255]^(c>>>8); return (c^0xFFFFFFFF)>>>0; }
+function makeZip(files) {
+  const parts=[], central=[]; let offset=0;
+  const enc=new TextEncoder();
+  for (const f of files) {
+    const name=enc.encode(f.name), crc=crc32(f.data), size=f.data.length;
+    const h=new DataView(new ArrayBuffer(30));
+    h.setUint32(0,0x04034b50,true); h.setUint16(4,20,true); h.setUint16(6,0x0800,true); h.setUint16(8,0,true);
+    h.setUint16(10,0,true); h.setUint16(12,0x21,true); h.setUint32(14,crc,true); h.setUint32(18,size,true);
+    h.setUint32(22,size,true); h.setUint16(26,name.length,true); h.setUint16(28,0,true);
+    parts.push(new Uint8Array(h.buffer), name, f.data);
+    const c=new DataView(new ArrayBuffer(46));
+    c.setUint32(0,0x02014b50,true); c.setUint16(4,20,true); c.setUint16(6,20,true); c.setUint16(8,0x0800,true);
+    c.setUint16(10,0,true); c.setUint16(12,0,true); c.setUint16(14,0x21,true); c.setUint32(16,crc,true);
+    c.setUint32(20,size,true); c.setUint32(24,size,true); c.setUint16(28,name.length,true);
+    c.setUint32(42,offset,true);
+    central.push(new Uint8Array(c.buffer), name);
+    offset += 30 + name.length + size;
+  }
+  const csize = central.reduce((s,a)=>s+a.length,0);
+  const e=new DataView(new ArrayBuffer(22));
+  e.setUint32(0,0x06054b50,true); e.setUint16(8,files.length,true); e.setUint16(10,files.length,true);
+  e.setUint32(12,csize,true); e.setUint32(16,offset,true);
+  return new Blob([...parts, ...central, new Uint8Array(e.buffer)], { type:"application/zip" });
+}
+
+/* Optional upload: only when ONLINE and Collection consent is ticked. */
+async function upload() {
+  if (!ONLINE || !$("cCollect").checked) return;
+  const m = manifest();
+  const H = { apikey: SUPABASE_ANON_KEY, Authorization: "Bearer " + SUPABASE_ANON_KEY };
+  $("uploadState").textContent = "Uploading… / Envoi…";
+  try {
+    let r = await fetch(`${SUPABASE_URL}/rest/v1/sessions`, { method:"POST",
+      headers:{ ...H, "Content-Type":"application/json", Prefer:"return=minimal" },
+      body: JSON.stringify({ id:m.session_id, pseudonym:m.pseudonym, variety_declared:m.variety_declared,
+        adult_confirmed:m.adult_confirmed, consent_protocol:PROTOCOL, consent_collection:m.consent.collection,
+        consent_training:m.consent.training, consent_distribution:m.consent.distribution, client_info:m.client }) });
+    if (!r.ok && r.status !== 409) throw new Error("session " + r.status);
+    for (const t of state.takes) {
+      const path = `${m.session_id}/${t.file}`;
+      r = await fetch(`${SUPABASE_URL}/storage/v1/object/recordings/${path}`, { method:"POST",
+        headers:{ ...H, "Content-Type": t.mime_type, "x-upsert":"false" }, body: t.blob });
+      if (!r.ok) throw new Error("audio " + r.status);
+      r = await fetch(`${SUPABASE_URL}/rest/v1/takes`, { method:"POST",
+        headers:{ ...H, "Content-Type":"application/json", Prefer:"return=minimal" },
+        body: JSON.stringify({ id:t.take_id, session_id:m.session_id, prompt_id:t.prompt_id,
+          text_target:t.text_target_sba, audio_path:path, duration_ms:t.duration_ms, mime_type:t.mime_type }) });
+      if (!r.ok) throw new Error("take " + r.status);
+    }
+    $("uploadState").textContent = "Uploaded. Keep your .zip as a backup. / Envoyé. Gardez le .zip en copie.";
+  } catch (e) {
+    $("uploadState").textContent = "Upload failed, please download the .zip instead. / Échec de l'envoi, téléchargez le .zip. (" + e.message + ")";
+  }
+}
+</script>
+</body>
+</html>
