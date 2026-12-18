@@ -14,10 +14,10 @@ Ngambay is the pilot. The same infrastructure is meant to extend to other Chadia
 | Path | What it is | Status |
 |---|---|---|
 | [`index.html`](index.html) | Project landing page (served by GitHub Pages) | Live once Pages is on |
-| [`collect/`](collect/) | Mobile web form to record guided sentences in the browser | Working, **local mode only** |
+| [`collect/`](collect/) | Mobile web form to record guided sentences in the browser | Beta, **online mode** (consented uploads) |
 | [`docs/consent-protocol-v0.md`](docs/consent-protocol-v0.md) | Separate consents for collection, training, distribution | Draft v0 |
 | [`docs/collection-protocol.md`](docs/collection-protocol.md) | How a recording session runs | Draft v0 |
-| [`docs/data-schema.sql`](docs/data-schema.sql) | PostgreSQL schema with Row Level Security on every table | Draft v0, not deployed |
+| [`docs/data-schema.sql`](docs/data-schema.sql) | PostgreSQL schema with Row Level Security on every table | v0, deployed for the beta (tables prefixed `ngb_`) |
 | [`docs/test-sentences.md`](docs/test-sentences.md) | 100 French source prompts for the first test set | Draft, Ngambay column empty |
 | [`docs/sources.md`](docs/sources.md) | Existing resources found so far, with licence status | Links only |
 | [`docs/roadmap.md`](docs/roadmap.md) | Phases 0 to 4 | Draft |
@@ -31,7 +31,11 @@ Ngambay is the pilot. The same infrastructure is meant to extend to other Chadia
 3. The form shows a French sentence. The speaker says it in Ngambay, listens back, and keeps or redoes the take. They can also type the Ngambay text.
 4. At the end, the speaker downloads the audio files and a `manifest.json` describing each take and the consents given.
 
-**Current mode: local only.** Nothing is uploaded anywhere. The online database is not connected yet because the free hosting quota of the project's Supabase account is full (2 of 2 free projects in use). The upload code is in the form and stays switched off until a database is configured. When it is, uploads will happen only if the Collection consent is ticked, with a public insert-only key and private storage.
+**Current mode: beta, online.** The form is connected to a Supabase (PostgreSQL) database. Uploads happen only when the speaker ticks the Collection consent and confirms they are 18 or older. The browser uses a public insert-only key: Row Level Security lets anonymous visitors add a session and its takes, never read, change or delete anything. Audio goes to a private storage bucket that only the maintainer can read from the server side. The speaker can still download a `.zip` copy of their own recordings.
+
+## Replication: the model is meant to be copied
+
+The goal is not one app for one language. Everything here (form, consent protocol, schema, collection protocol) is open and documented so that any Chadian language community, and any community elsewhere, can run the same model for its own language: fork the repository, translate the prompts, name its own referents, and keep control of its own data. Ngambay is the first instance, not the only one.
 
 ## Principles
 
